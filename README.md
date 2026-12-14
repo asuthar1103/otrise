@@ -10,7 +10,7 @@ The whole app is a single self-contained `index.html` file — no build step, no
 
 ## Deployment
 
-Pushes to `main` are built and deployed automatically by AWS Amplify Hosting, which serves the site over CloudFront at https://otrise.io.
+Pushes to `main` are built and deployed automatically by AWS Amplify Hosting, which serves the site over CloudFront at https://otrise.io. Build settings live in [`amplify.yml`](amplify.yml). See [docs/amplify.md](docs/amplify.md) for how the build works and how to turn on pull request previews.
 
 ## Sources
 

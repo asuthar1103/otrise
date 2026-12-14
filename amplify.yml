@@ -1,0 +1,28 @@
+# AWS Amplify Hosting build settings for otrise.io.
+# When this file is in the repo, Amplify uses it instead of the build
+# settings saved in the console. See docs/amplify.md.
+#
+# The site is static (index.html + otrise-data.js + support.js), so there is
+# no install or compile step. The build copies only the files the site serves
+# into dist/ and fails if one is missing, so a broken push never goes live.
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - |
+          set -eu
+          rm -rf dist
+          mkdir -p dist
+          for f in index.html otrise-data.js support.js; do
+            if [ ! -s "$f" ]; then
+              echo "Missing or empty site file: $f" >&2
+              exit 1
+            fi
+            cp "$f" dist/
+          done
+          ls -la dist
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
